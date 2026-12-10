@@ -9,6 +9,7 @@
 - Verified all eight ACL Anthology landing pages returned HTTP 200 on 2026-12-10.
 - Implemented fixed-seed dataset selection, Lead-3, DistilBART four-candidate generation, entity/number/lexical proxy scoring, reranking, ROUGE, JSON/CSV outputs, and explicit runtime failures.
 - Added an explicit `--eda` path for dataset length/compression summaries and PNG figures; approximate over-length screening is reported separately from true tokenizer truncation.
+- Colab smoke test exposed HTTP 401 for the canonical Hugging Face `cnn_dailymail` identifier. Verified that the public `abisee/cnn_dailymail` mirror loads configuration 3.0.0 with `article`, `highlights`, and `id`; added it as a documented fallback.
 - Execution status: **not completed in this environment**. The first dependency install was blocked by sandbox DNS; the approved network-enabled attempt did not leave usable packages. No model, dataset, or metric result is claimed.
 - A later install reached package metadata, but the Python 3.14 Torch wheel selected a large CUDA dependency set on this CPU-only host; that install was stopped before model execution.
 

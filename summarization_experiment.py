@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 
 SEED = 42
+DATASET_ID = "cnn_dailymail"
+DATASET_CONFIG = "3.0.0"
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 RESULTS_DIR = ROOT / "results"
@@ -153,7 +155,22 @@ def rouge(reference: str, candidate: str) -> dict[str, float]:
 
 def load_selected(split: str, n: int, seed: int) -> Any:
     _, load_dataset, _ = require_runtime()
-    ds = load_dataset("cnn_dailymail", "3.0.0", split=split)
+    try:
+        # This is the canonical identifier requested by the study.  It may
+        # currently return HTTP 401 on some Hugging Face runtimes.
+        ds = load_dataset(DATASET_ID, DATASET_CONFIG, split=split)
+    except Exception as original_error:
+        # Public mirror of the original CNN/DailyMail release, with the same
+        # article/highlights/id fields and the 3.0.0 configuration.
+        mirror = "abisee/cnn_dailymail"
+        print(f"Canonical dataset unavailable ({type(original_error).__name__}); using public mirror {mirror}.")
+        try:
+            ds = load_dataset(mirror, DATASET_CONFIG, split=split)
+        except Exception as mirror_error:
+            raise RuntimeError(
+                "Neither the canonical CNN/DailyMail dataset nor its public mirror could be loaded. "
+                "If Hugging Face requests authentication, run `huggingface-cli login` or retry later."
+            ) from mirror_error
     rng = random.Random(seed)
     indices = sorted(rng.sample(range(len(ds)), min(n, len(ds))))
     DATA_DIR.mkdir(exist_ok=True)
