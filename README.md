@@ -14,6 +14,9 @@ The summarization experiment evaluates whether a lightweight factuality proxy ca
 - [Literature review](./text_summarization/LITERATURE_REVIEW.md)
 - [Main results](./text_summarization/RESULTS_SUMMARY.md)
 - [Dependencies](./text_summarization/requirements-summarization.txt)
+- [Research presentation PDF](./text_summarization/text_summarization_factuality_reranking.pdf)
+- [Editable presentation deck](./text_summarization/text_summarization_factuality_reranking.pptx)
+- [Presentation generator](./text_summarization/create_presentation.py)
 
 The completed 50-document test run is summarized in [RESULTS_SUMMARY.md](./text_summarization/RESULTS_SUMMARY.md). Raw Colab runtime outputs are not committed; the experiment can regenerate them.
 
