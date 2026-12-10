@@ -9,13 +9,15 @@ This repository contains two complete NLP experiments:
 
 The summarization experiment evaluates whether a lightweight factuality proxy can rerank four deterministic DistilBART candidates to reduce unsupported information without substantially reducing ROUGE. It includes a Lead-3 baseline, fixed-seed sampling, entity and number support, lexical grounding, ROUGE evaluation, inference timing, and documented limitations.
 
-- [Experiment notebook](./summarization_experiment.ipynb)
-- [Experiment script](./summarization_experiment.py)
-- [Literature review](./LITERATURE_REVIEW.md)
-- [Main results](./RESULTS_SUMMARY.md)
-- [Dependencies](./requirements-summarization.txt)
+- [Experiment notebook](./text_summarization/summarization_experiment.ipynb)
+- [Experiment script](./text_summarization/summarization_experiment.py)
+- [Literature review](./text_summarization/LITERATURE_REVIEW.md)
+- [Main results](./text_summarization/RESULTS_SUMMARY.md)
+- [Dependencies](./text_summarization/requirements-summarization.txt)
 
-The completed 50-document test run is summarized in [RESULTS_SUMMARY.md](./RESULTS_SUMMARY.md). Raw Colab runtime outputs are not committed; the experiment can regenerate them.
+The completed 50-document test run is summarized in [RESULTS_SUMMARY.md](./text_summarization/RESULTS_SUMMARY.md). Raw Colab runtime outputs are not committed; the experiment can regenerate them.
+
+The two projects are separated into [sentiment_analysis/](./sentiment_analysis/) and [text_summarization/](./text_summarization/).
 
 ## Social-media sentiment analysis
 
