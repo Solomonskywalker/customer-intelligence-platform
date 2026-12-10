@@ -17,8 +17,21 @@ The summarization experiment evaluates whether a lightweight factuality proxy ca
 - [Research presentation PDF](./text_summarization/text_summarization_factuality_reranking.pdf)
 - [Editable presentation deck](./text_summarization/text_summarization_factuality_reranking.pptx)
 - [Presentation generator](./text_summarization/create_presentation.py)
+- [Inferential statistics script](./text_summarization/inferential_statistics.py)
 
 The completed 50-document test run is summarized in [RESULTS_SUMMARY.md](./text_summarization/RESULTS_SUMMARY.md). Raw Colab runtime outputs are not committed; the experiment can regenerate them.
+
+### Inferential statistics
+
+Inferential tests require the paired, per-document `results/main.json` output; they must not be reconstructed from aggregate means. After downloading that file from Colab, run:
+
+```bash
+python text_summarization/inferential_statistics.py \
+  --input results/main.json \
+  --output-dir results/inferential
+```
+
+The script reports paired t-tests, Wilcoxon signed-rank tests, Holm-adjusted p-values, bootstrap 95% confidence intervals, mean paired differences, and Cohen's *d*<sub>z</sub> for reranked versus standard summaries.
 
 The two projects are separated into [sentiment_analysis/](./sentiment_analysis/) and [text_summarization/](./text_summarization/).
 

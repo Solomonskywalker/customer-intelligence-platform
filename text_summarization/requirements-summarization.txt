@@ -9,6 +9,7 @@ pandas>=2.1
 matplotlib>=3.8
 seaborn>=0.13
 scikit-learn>=1.4
+scipy>=1.10
 sentencepiece>=0.2
 
 # After installation, install the English spaCy pipeline:
