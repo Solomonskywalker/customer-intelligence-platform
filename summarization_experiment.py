@@ -216,7 +216,8 @@ def save_results(rows: list[dict[str, Any]], name: str) -> None:
     flat = []
     for r in rows:
         for system in ("lead3", "standard", "reranked"):
-            if system == "lead3": m = rouge(r["reference"], r["lead3"])
+            if system == "lead3":
+                m = {**rouge(r["reference"], r["lead3"]), **factuality_score(r["article"], r["lead3"])}
             else: m = r[system]
             flat.append({"dataset_index": r["dataset_index"], "system": system,
                          "rouge1": m.get("rouge1", 0.0), "rouge2": m.get("rouge2", 0.0),
