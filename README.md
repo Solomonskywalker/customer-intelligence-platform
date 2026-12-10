@@ -1,4 +1,23 @@
-# Social Media Sentiment Analysis with Deep Learning
+# NLP Research Projects
+
+This repository contains two complete NLP experiments:
+
+1. **Factuality-aware abstractive summarization** using CNN/DailyMail, DistilBART, and inference-time candidate reranking.
+2. **Social-media sentiment analysis** comparing fine-tuned DistilBERT with a pretrained Twitter-RoBERTa classifier.
+
+## Factuality-aware summarization
+
+The summarization experiment evaluates whether a lightweight factuality proxy can rerank four deterministic DistilBART candidates to reduce unsupported information without substantially reducing ROUGE. It includes a Lead-3 baseline, fixed-seed sampling, entity and number support, lexical grounding, ROUGE evaluation, inference timing, and documented limitations.
+
+- [Experiment notebook](./summarization_experiment.ipynb)
+- [Experiment script](./summarization_experiment.py)
+- [Literature review](./LITERATURE_REVIEW.md)
+- [Main results](./RESULTS_SUMMARY.md)
+- [Dependencies](./requirements-summarization.txt)
+
+The completed 50-document test run is summarized in [RESULTS_SUMMARY.md](./RESULTS_SUMMARY.md). Raw Colab runtime outputs are not committed; the experiment can regenerate them.
+
+## Social-media sentiment analysis
 
 **Author:** Dovlet
 
