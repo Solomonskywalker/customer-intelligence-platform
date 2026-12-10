@@ -11,6 +11,7 @@
 - Added an explicit `--eda` path for dataset length/compression summaries and PNG figures; approximate over-length screening is reported separately from true tokenizer truncation.
 - Colab smoke test exposed HTTP 401 for the canonical Hugging Face `cnn_dailymail` identifier. Verified that the public `abisee/cnn_dailymail` mirror loads configuration 3.0.0 with `article`, `highlights`, and `id`; added it as a documented fallback.
 - Colab main run completed with return code 0. Before final reporting, fixed metric export so Lead-3 receives the same factuality-proxy fields instead of NaN placeholders.
+- Recorded the completed 50-document main-run table and interpretation in `RESULTS_SUMMARY.md`.
 - Execution status: **not completed in this environment**. The first dependency install was blocked by sandbox DNS; the approved network-enabled attempt did not leave usable packages. No model, dataset, or metric result is claimed.
 - A later install reached package metadata, but the Python 3.14 Torch wheel selected a large CUDA dependency set on this CPU-only host; that install was stopped before model execution.
 
