@@ -1,0 +1,15 @@
+datasets>=2.18
+transformers>=4.40
+torch>=2.2
+spacy>=3.7
+rouge-score>=0.1.2
+nltk>=3.8
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+sentencepiece>=0.2
+
+# After installation, install the English spaCy pipeline:
+# python -m spacy download en_core_web_sm
