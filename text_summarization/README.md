@@ -8,7 +8,7 @@ This study compares extractive and abstractive summarization and investigates wh
 ## Methodology
 - Lead-3: extract the first three sentences.
 - Standard DistilBART: select the first model-ranked beam candidate.
-- Proposed method: select the highest-scoring candidate from the same four beams using `F = 0.40 E + 0.25 N + 0.35 L`, where E is entity support, N is numerical support and L is lexical grounding.
+- Method: select the highest-scoring candidate from the same four beams using `F = 0.40 E + 0.25 N + 0.35 L`, where E is entity support, N is numerical support and L is lexical grounding.
 
 The already fine-tuned checkpoint `sshleifer/distilbart-cnn-12-6` is frozen. No additional training or distillation is performed. Input limit: 1024 tokens; generation: 30–128 new tokens, four beams, four returned sequences, no sampling, no-repeat trigram constraint.
 
