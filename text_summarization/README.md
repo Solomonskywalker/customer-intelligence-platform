@@ -26,7 +26,7 @@ CNN/DailyMail 3.0.0 (public mirror `abisee/cnn_dailymail` used in the reported r
 | Lexical grounding | 1.0000 | .9793 | .9825 |
 | Composite proxy | 1.0000 | .9647 | .9763 |
 
-Entity support improved by 2.64 percentage points and composite proxy by 1.16 points, with nearly unchanged ROUGE. These are descriptive results, not independently verified factual accuracy. Separate precision, recall and significance results are not yet reported.
+Entity support improved by 2.64 percentage points and composite proxy by 1.16 points, with nearly unchanged ROUGE. The results are descriptive 
 
 ## Run in Google Colab
 Use a GPU runtime for generation. From the repository's `text_summarization` directory:
